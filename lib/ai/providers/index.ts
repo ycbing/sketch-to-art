@@ -44,18 +44,36 @@ export function getAllProviders(): ImageProvider[] {
 }
 
 export async function generateImage(opts: GenerateImageOpts): Promise<string> {
-  const providerId = process.env.IMAGE_PROVIDER || "";
-  const provider = providerId
-    ? getProvider(providerId)
-    : getConfiguredProvider();
+  const explicitProvider = process.env.IMAGE_PROVIDER || "";
+  const hasSketch = !!opts.sketchBase64;
+
+  let provider: ImageProvider | undefined;
+
+  if (explicitProvider) {
+    // User explicitly configured a provider via env
+    provider = getProvider(explicitProvider);
+  } else if (hasSketch) {
+    // Smart routing: prefer img2img providers when sketch is provided
+    // Priority: wanx (real img2img) > stability (real img2img) > cogview (text relay)
+    provider =
+      getProvider("wanx")?.isConfigured()
+        ? getProvider("wanx")
+        : getProvider("stability")?.isConfigured()
+          ? getProvider("stability")
+          : getConfiguredProvider();
+  } else {
+    // No sketch: use first configured provider (cogview by default)
+    provider = getConfiguredProvider();
+  }
 
   if (!provider) {
     throw new Error(
-      providerId
-        ? `Image provider "${providerId}" is not configured`
+      explicitProvider
+        ? `Image provider "${explicitProvider}" is not configured`
         : "No image provider is configured"
     );
   }
 
+  console.log(`[generateImage] Using provider: ${provider.name} (hasSketch: ${hasSketch})`);
   return provider.generate(opts);
 }

@@ -31,13 +31,26 @@ async function describeSketch(sketchBase64: string): Promise<string> {
             },
             {
               type: "text",
-              text: "Describe this sketch in detail in English. Include: (1) What objects/figures are drawn, their exact positions (center, left, right, top, bottom), sizes, and shapes. (2) The overall composition and layout. (3) Colors or shading used. (4) Any text, arrows, or labels. Be precise about spatial arrangement - this description will be used to recreate the SAME composition as a finished artwork. 150 words max.",
+              text: `You are an expert art analyst. Describe this sketch in precise, structured detail in English. Your description will be used to recreate this EXACT composition as a finished artwork.
+
+Structure your response as:
+1. COMPOSITION: Overall layout (horizontal/vertical/symmetric/asymmetric), perspective, focal point
+2. ELEMENTS: List each object/figure with:
+   - What it is
+   - Position (use grid system: top-left, center, bottom-right, etc.)
+   - Relative size (large/medium/small, percentage of canvas)
+   - Shape and orientation
+3. SPATIAL RELATIONS: How elements relate to each other (above, beside, overlapping, etc.)
+4. DETAILS: Text, arrows, patterns, shading, lines
+5. NEGATIVE SPACE: Empty areas and their purpose
+
+Be extremely precise about positions and proportions. 200 words max. Output ONLY the description, no preamble.`,
             },
           ],
         },
       ],
-      max_tokens: 500,
-      temperature: 0.3,
+      max_tokens: 600,
+      temperature: 0.2,
     }),
   });
 
@@ -73,8 +86,20 @@ registerProvider({
       : "";
 
     const fullPrompt = sketchBase64
-      ? `${sketchContext}\n\nRender this composition in the following art style: ${stylePrompt}. ${prompt || ""}. Professional quality, detailed rendering.`.trim()
-      : `${stylePrompt}. ${prompt}`;
+      ? `${sketchContext}\n\nRender this composition in the following art style: ${stylePrompt}. ${prompt || ""}. Professional quality, detailed rendering, masterpiece.`.trim()
+      : `${stylePrompt}. ${prompt || ""}. Professional quality, detailed rendering, masterpiece.`;
+
+    // Support quality parameter for newer models
+    const model = process.env.IMAGE_MODEL || "cogview-4";
+    const quality = model.startsWith("cogview-3") ? undefined : "hd";
+
+    const body: Record<string, unknown> = {
+      model,
+      prompt: fullPrompt,
+      size,
+      watermark_enabled: false,
+    };
+    if (quality) body.quality = quality;
 
     const res = await fetch(`${GLM_BASE_URL}/images/generations`, {
       method: "POST",
@@ -82,11 +107,7 @@ registerProvider({
         "Content-Type": "application/json",
         Authorization: `Bearer ${process.env.GLM_API_KEY}`,
       },
-      body: JSON.stringify({
-        model: process.env.IMAGE_MODEL || "cogview-3-plus",
-        prompt: fullPrompt,
-        size,
-      }),
+      body: JSON.stringify(body),
     });
 
     if (!res.ok) {

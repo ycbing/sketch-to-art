@@ -4,6 +4,7 @@ export interface StylePreset {
   nameEn: string;
   icon: string;
   prompt: string;
+  negativePrompt?: string;
   previewColor: string;
 }
 
@@ -13,7 +14,8 @@ export const STYLE_PRESETS: StylePreset[] = [
     name: "水彩风",
     nameEn: "Watercolor",
     icon: "🎨",
-    prompt: "watercolor painting style, soft and transparent color washes, visible brush strokes, delicate blending, wet-on-wet technique, light and airy feel, paper texture visible",
+    prompt: "watercolor painting, soft transparent color washes, visible brush strokes, wet-on-wet technique, delicate blending, light and airy feel, paper texture visible, flowing pigments, gentle color bleeding, artistic watercolor masterpiece",
+    negativePrompt: "photorealistic, sharp edges, digital art, 3D render",
     previewColor: "from-blue-200 to-pink-200",
   },
   {
@@ -21,7 +23,8 @@ export const STYLE_PRESETS: StylePreset[] = [
     name: "油画风",
     nameEn: "Oil Painting",
     icon: "🖼️",
-    prompt: "oil painting style, rich and vivid colors, visible impasto texture, classical lighting, dramatic chiaroscuro, gallery-quality masterpiece",
+    prompt: "oil painting, rich vivid colors, visible impasto texture, classical lighting, dramatic chiaroscuro, gallery-quality masterpiece, thick brushwork, canvas texture, fine art",
+    negativePrompt: "flat colors, cartoon, anime, digital, vector",
     previewColor: "from-amber-200 to-orange-300",
   },
   {
@@ -29,7 +32,8 @@ export const STYLE_PRESETS: StylePreset[] = [
     name: "扁平插画",
     nameEn: "Flat Illustration",
     icon: "✏️",
-    prompt: "flat illustration style, clean vector-like shapes, bold solid colors, minimal shading, modern graphic design aesthetic, geometric forms",
+    prompt: "flat illustration, clean vector-like shapes, bold solid colors, minimal shading, modern graphic design, geometric forms, clean lines, professional illustration",
+    negativePrompt: "photorealistic, 3D, gradient, texture, realistic shading",
     previewColor: "from-emerald-200 to-teal-300",
   },
   {
@@ -37,7 +41,8 @@ export const STYLE_PRESETS: StylePreset[] = [
     name: "3D渲染",
     nameEn: "3D Render",
     icon: "🔮",
-    prompt: "3D render style, photorealistic CGI, volumetric lighting, subsurface scattering, physically-based rendering, glossy and reflective surfaces, studio-quality",
+    prompt: "3D render, photorealistic CGI, volumetric lighting, subsurface scattering, physically-based rendering, glossy reflective surfaces, studio quality, octane render",
+    negativePrompt: "flat, 2D, painting, sketch, hand-drawn",
     previewColor: "from-violet-200 to-purple-300",
   },
   {
@@ -45,7 +50,8 @@ export const STYLE_PRESETS: StylePreset[] = [
     name: "二次元",
     nameEn: "Anime",
     icon: "🌸",
-    prompt: "anime art style, Japanese animation aesthetic, vibrant cel-shading, large expressive eyes, clean line art, dynamic poses, Studio Ghibli or Makoto Shinkai inspired",
+    prompt: "anime art, Japanese animation aesthetic, vibrant cel-shading, large expressive eyes, clean line art, dynamic composition, Makoto Shinkai inspired, beautiful anime illustration",
+    negativePrompt: "photorealistic, 3D render, western cartoon, realistic",
     previewColor: "from-pink-200 to-rose-300",
   },
   {
@@ -53,7 +59,8 @@ export const STYLE_PRESETS: StylePreset[] = [
     name: "国风水墨",
     nameEn: "Chinese Ink",
     icon: "🎋",
-    prompt: "traditional Chinese ink painting style, ink wash, xuan paper texture, elegant brush calligraphy strokes, monochrome with subtle color accents, zen aesthetic, 山水画 inspired",
+    prompt: "traditional Chinese ink painting, ink wash, xuan paper texture, elegant brush calligraphy strokes, monochrome with subtle color accents, zen aesthetic, landscape painting, masterful brushwork",
+    negativePrompt: "colorful, bright, digital, photorealistic, western art",
     previewColor: "from-gray-200 to-slate-300",
   },
   {
@@ -61,7 +68,8 @@ export const STYLE_PRESETS: StylePreset[] = [
     name: "像素风",
     nameEn: "Pixel Art",
     icon: "👾",
-    prompt: "pixel art style, retro 16-bit game aesthetic, limited color palette, crisp pixel edges, nostalgic video game vibe, detailed sprite work",
+    prompt: "pixel art, retro 16-bit game aesthetic, limited color palette, crisp pixel edges, nostalgic video game vibe, detailed sprite work, dithering, retro gaming art",
+    negativePrompt: "photorealistic, smooth, high resolution, anti-aliased, painting",
     previewColor: "from-cyan-200 to-sky-300",
   },
   {
@@ -69,7 +77,8 @@ export const STYLE_PRESETS: StylePreset[] = [
     name: "赛博朋克",
     nameEn: "Cyberpunk",
     icon: "🌃",
-    prompt: "cyberpunk style, neon-soaked futuristic cityscape, dark atmospheric mood, electric blue and magenta neon lights, holographic elements, high-tech low-life aesthetic",
+    prompt: "cyberpunk, neon-soaked futuristic scene, dark atmospheric mood, electric blue and magenta neon lights, holographic elements, high-tech aesthetic, rain-slicked streets, dystopian sci-fi art",
+    negativePrompt: "pastel, natural, bright daylight, countryside, warm colors",
     previewColor: "from-fuchsia-500 to-indigo-600",
   },
   {
@@ -77,7 +86,8 @@ export const STYLE_PRESETS: StylePreset[] = [
     name: "素描",
     nameEn: "Sketch",
     icon: "✍️",
-    prompt: "professional pencil sketch, detailed hatching and cross-hatching, graphite on paper texture, realistic shading, fine line work, classical drawing technique",
+    prompt: "professional pencil sketch, detailed hatching and cross-hatching, graphite on paper texture, realistic shading, fine line work, classical drawing technique, master draftsmanship",
+    negativePrompt: "color, painting, digital, photorealistic, anime",
     previewColor: "from-gray-300 to-stone-400",
   },
   {
@@ -85,7 +95,8 @@ export const STYLE_PRESETS: StylePreset[] = [
     name: "低多边形",
     nameEn: "Low Poly",
     icon: "💎",
-    prompt: "low poly 3D art style, geometric faceted surfaces, clean polygon edges, modern minimalist 3D aesthetic, colorful gradient lighting on flat polygon faces",
+    prompt: "low poly 3D art, geometric faceted surfaces, clean polygon edges, modern minimalist 3D, colorful gradient lighting on flat faces, isometric perspective",
+    negativePrompt: "organic, smooth, realistic texture, photorealistic, painting",
     previewColor: "from-teal-200 to-emerald-300",
   },
   {
@@ -93,7 +104,8 @@ export const STYLE_PRESETS: StylePreset[] = [
     name: "复古海报",
     nameEn: "Vintage Poster",
     icon: "🎪",
-    prompt: "vintage poster style, retro mid-century graphic design, aged paper texture, distressed halftone printing, bold typography layout, warm muted color palette, 1960s advertising aesthetic",
+    prompt: "vintage poster, retro mid-century graphic design, aged paper texture, distressed halftone printing, bold typography, warm muted color palette, 1960s advertising aesthetic, screen printing",
+    negativePrompt: "modern, digital, photorealistic, 3D, clean minimalist",
     previewColor: "from-yellow-200 to-amber-300",
   },
   {
@@ -101,7 +113,8 @@ export const STYLE_PRESETS: StylePreset[] = [
     name: "极简主义",
     nameEn: "Minimalism",
     icon: "⬜",
-    prompt: "minimalist style, clean lines, ample negative space, simple geometric forms, monochromatic or limited palette, Scandinavian design aesthetic, elegant simplicity",
+    prompt: "minimalist art, clean lines, ample negative space, simple geometric forms, monochromatic or limited palette, Scandinavian design, elegant simplicity, refined composition",
+    negativePrompt: "busy, cluttered, ornate, colorful, complex, detailed",
     previewColor: "from-slate-100 to-zinc-200",
   },
 ];
@@ -119,15 +132,28 @@ export function buildStylePrompt(
   if (!style) return userPrompt;
 
   const styleWeight = Math.round(strength);
-  const promptWeight = 100 - styleWeight;
 
-  // More style = emphasize style prompt; less style = emphasize user prompt
+  // Build prompt based on style weight
+  let result: string;
   if (styleWeight >= 60) {
-    return `${style.prompt}. ${userPrompt}. Style weight: ${styleWeight}%.`;
+    result = `${style.prompt}. ${userPrompt}. High style fidelity, consistent artistic quality.`;
   } else {
     const truncated = style.prompt.length > 60
       ? style.prompt.substring(0, 60).replace(/\s+\S*$/, "")
       : style.prompt;
-    return `${userPrompt}. With ${truncated}... Style weight: ${styleWeight}%.`;
+    result = `${userPrompt}. With subtle ${truncated}... influence.`;
   }
+
+  // Append negative prompt if available
+  if (style.negativePrompt) {
+    result += ` Avoid: ${style.negativePrompt}.`;
+  }
+
+  return result;
+}
+
+/** Get just the negative prompt for a style (for APIs that support it separately) */
+export function getNegativePrompt(styleId: string): string {
+  const style = getStyleById(styleId);
+  return style?.negativePrompt || "";
 }
