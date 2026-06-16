@@ -22,6 +22,28 @@
   <a href="https://github.com/ycbing/sketch-to-art">GitHub</a>
 </p>
 
+## 📸 效果预览
+
+<div align="center">
+  <img src="docs/create-page.jpg" alt="创作页面" width="800" />
+  <p><em>创作页面 — 画布绘制 + 风格选择 + 一键生成</em></p>
+</div>
+
+<div align="center">
+  <img src="docs/style-selector.jpg" alt="12种艺术风格" width="800" />
+  <p><em>12 种艺术风格，覆盖水彩、油画、二次元、国风等主流风格</em></p>
+</div>
+
+<div align="center">
+  <img src="docs/result.jpg" alt="生成结果" width="800" />
+  <p><em>AI 生图结果 — 草图秒变精美画作</em></p>
+</div>
+
+<div align="center">
+  <img src="docs/dashboard.jpg" alt="作品管理" width="800" />
+  <p><em>Dashboard — 管理所有创作作品</em></p>
+</div>
+
 ---
 
 ## ✨ 功能亮点
