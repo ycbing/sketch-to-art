@@ -19,8 +19,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ycbing/sketch-to-art">GitHub</a> ·
-  <a href="http://111.229.169.22:3006">在线 Demo</a>
+  <a href="https://github.com/ycbing/sketch-to-art">GitHub</a>
 </p>
 
 ---
@@ -204,3 +203,7 @@ pnpm run db:studio
 ## 📄 License
 
 [MIT](./LICENSE)
+
+## 🔗 友情链接
+
+[Linux.do](https://linux.do/) — Linux 中文社区
