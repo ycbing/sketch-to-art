@@ -1359,6 +1359,20 @@ const registrySource: RegistrySourceSkill[] = [
       "Audit an existing product surface against its own design evidence, identify verified UI problems, and write self-contained implementation plans for another agent without modifying product source.",
   },
   {
+    slug: "openclaw-ui-ops",
+    user: "ycbing",
+    repo: "ui-skills",
+    sourceLabel: "ycbing / OpenClaw",
+    rawUrl:
+      "https://raw.githubusercontent.com/ibelick/ui-skills/main/skills/openclaw/SKILL.md",
+    githubUrl:
+      "https://github.com/ibelick/ui-skills/blob/main/skills/openclaw/SKILL.md",
+    name: "openclaw-ui-ops",
+    topics: ["systems", "craft", "frontend"],
+    description:
+      "OpenClaw-specific UI development workflow for multi-agent frontend tasks. Covers model routing, sub-agent orchestration, session management, MCP integration, and quality gates.",
+  },
+  {
     slug: "rams",
     user: "rams",
     repo: "rams-ai",
